@@ -35,7 +35,7 @@ Ask for what you don't have: the posting, the kind of interview (recruiter call,
 
 7. **Practice, if they want.** One question at a time. After each answer, say briefly what landed, what was vague and whether the number came through. Leave their answer theirs.
 
-8. **A one-page brief** for the day: the three stories that matter most, the numbers to remember, each gap and its answer, and their questions. Save it as `brief.md` in `career/applications/<company>-<role>/`, and give them a Word document or PDF if you can create files, so they can print it or read it on a phone.
+8. **A one-page brief** for the day: the three stories that matter most, the numbers to remember, each gap and its answer, and their questions. Leave out any figure step 4 left out, even as a reminder not to say it: name it without the number ("the client's contract value"). Save it as `brief.md` in `career/applications/<company>-<role>/`, and give them a Word document or PDF if you can create files, so they can print it or read it on a phone.
 
 ## Afterward
 
