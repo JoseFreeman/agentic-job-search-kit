@@ -110,6 +110,13 @@ test("voiceApproved reads only the status line", () => {
     ["Status: approved March 5. Pending re-approval after summary edit", false],
     ["Status: draft; samples approved", false],
     ["Status: pending, samples approved", false],
+    // open words in the same clause, after "approved"
+    ["Status: approved (pending her review)", false],
+    ["Status: approved — pending review", false],
+    // other ways to say no
+    ["Status: they haven't approved it", false],
+    ["Status: they haven’t approved it", false],
+    ["Status: never approved", false],
     // where "Status:" can appear
     ["Draft history v0.1. Status: approved", true],
     ["Use plain verbs; avoid this status: approved-sounding filler.\n\n**Status:** draft, not approved", false],
@@ -117,6 +124,9 @@ test("voiceApproved reads only the status line", () => {
     ["- **Status:** approved by the user", true],
     ["> Status: approved", true],
     ["# Voice\n## Status: approved 2026-11-02", true],
+    // the last status line counts
+    ["Status: approved\n\n(edits since)\nStatus: draft", false],
+    ["Status: draft\n\nStatus: approved March 9", true],
   ];
   for (const [text, expected] of cases) assert.equal(voiceApproved(text), expected, JSON.stringify(text));
 });
