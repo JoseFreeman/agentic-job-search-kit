@@ -104,10 +104,12 @@ test("voiceApproved reads only the status line", () => {
     ["Status: draft until they approve", false],
     ["Status: to be approved when Maria has read the samples", false],
     ["Status: will be approved once she confirms the summary", false],
-    // the last clause that says "approved" decides; a later open item takes it back
+    // the last clause that says "approved" decides; an open item in any other clause takes it back
     ["Status: approved March 5; updated when Alex edited the summary, re-approved March 9", true],
     ["Status: approved, pending her review of the summary", false],
     ["Status: approved March 5. Pending re-approval after summary edit", false],
+    ["Status: draft; samples approved", false],
+    ["Status: pending, samples approved", false],
     // where "Status:" can appear
     ["Draft history v0.1. Status: approved", true],
     ["Use plain verbs; avoid this status: approved-sounding filler.\n\n**Status:** draft, not approved", false],

@@ -64,7 +64,7 @@ export function applications(ledger) {
 const VOICE_STATUS = /(?:^|[.!?]\s+)[\s>*_#-]*status\W*:(.*)/im;
 // Words that, before "approved", mean it hasn't happened yet: "to be approved when…", "not approved".
 const NOT_YET = /\bnot\b|\bun-?$|\bdraft\b|\bpending\b|\bawaiting\b|\buntil\b|\bonce\b|\bwhen\b|\bto be\b|\bwill be\b|\bif\b/i;
-// Words that, after it, take the approval back: "approved, pending her review".
+// Words that, in any other clause, mean the profile is still open: "approved, pending her review", "draft; samples approved".
 const STILL_OPEN = /\bpending\b|\bawaiting\b|\bnot yet\b|\bdraft\b/i;
 
 /**
@@ -73,7 +73,7 @@ const STILL_OPEN = /\bpending\b|\bawaiting\b|\bnot yet\b|\bdraft\b/i;
  * "## Approved examples") long before the whole profile is approved. The status is split into
  * clauses and the last clause that says "approved" decides, so "approved March 5; updated when…,
  * re-approved March 9" passes and "samples approved; whole profile not yet approved" doesn't.
- * A later clause saying pending, awaiting, not yet or draft overrides it.
+ * Any other clause saying pending, awaiting, not yet or draft, before or after it, overrides it.
  */
 export function voiceApproved(text) {
   const status = text.match(VOICE_STATUS)?.[1] || "";
@@ -81,7 +81,7 @@ export function voiceApproved(text) {
   const i = clauses.findLastIndex((c) => /\bapproved\b/i.test(c));
   if (i < 0) return false;
   const before = clauses[i].match(/^(.*)\bapproved\b/i)[1];
-  return !NOT_YET.test(before) && !clauses.slice(i + 1).some((c) => STILL_OPEN.test(c));
+  return !NOT_YET.test(before) && !clauses.some((c, j) => j !== i && STILL_OPEN.test(c));
 }
 
 /** Parse the ```json block at the top of a persona file. */
